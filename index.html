@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحلیل جریان پول هوشمند</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<link rel="icon" href="logo.png" type="image/png" />
+
+</head>
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <h1>تحلیل جریان پول هوشمند</h1>
+            <p class="subtitle">اختصاصی از کانال چشمهٔ آلفا، بازار دو روزه</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">OI خرید</div>
+                <div class="stat-value" id="buyOI">—</div>
+                <div class="stat-change" id="buyChange">—</div>
+                <div class="stat-info" id="buyInfo">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">OI فروش</div>
+                <div class="stat-value" id="sellOI">—</div>
+                <div class="stat-change" id="sellChange">—</div>
+                <div class="stat-info" id="sellInfo">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">خالص OI</div>
+                <div class="stat-value" id="netOI">—</div>
+                <div class="stat-change" id="netChange">—</div>
+                <div class="stat-info" id="netInfo">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">روند کلی بازار</div>
+                <div class="stat-value" id="trend">—</div>
+                <div class="stat-info" id="trendInfo">—</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="market-oi">
+            <div class="section-header">
+                <h2>نمودار OI کل بازار</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="marketChart"></canvas>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="controls-card">
+                <div class="controls-header">
+                    <h2>کنترل‌ها</h2>
+                    <button type="button" id="refreshSymbols" class="refresh-btn">لیست نمادها</button>
+                </div>
+                <div class="control-group">
+                    <label for="symbolSearch">جستجوی نماد</label>
+                    <input id="symbolSearch" type="text" placeholder="نماد مورد نظر را وارد کنید..." />
+                </div>
+                <div class="control-group">
+                    <label for="maPeriodSelect">میانگین متحرک نمودار تک‌نماد</label>
+                    <select id="maPeriodSelect">
+                        <option value="3">MA سه‌روزه</option>
+                        <option value="5">MA پنج‌روزه</option>
+                        <option value="7">MA هفت‌روزه</option>
+                    </select>
+                </div>
+                <div class="symbol-chart-card">
+                    <div class="section-header">
+                        <h2 id="symbolChartTitle">نمودار OI نماد</h2>
+                        <p id="symbolChartSubtitle">لطفاً از جدول نماد انتخاب کنید</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="singleSymbolChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h2>جدول نمادها</h2>
+                    <span class="count" id="symbolCountInfo">—</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="symbolTable">
+                        <thead>
+                            <tr>
+                                <th data-sort-key="symbol">نماد</th>
+                                <th data-sort-key="pm_ratio" title="نسب پولی که معامله گران پرداخت کرده اند به قیمت سهم">P/M</th>
+                                <th data-sort-key="diff_3month" title="درصد اختلاف سه ماهه (بدون تعدیل)">اختلاف از سقف</th>
+                                <th data-sort-key="risk" title="اختلاف قیمت از اولین کف ( بدون تعدیل )">ریسک</th>
+                                <th data-sort-key="volume_7days">حجم ۷ روزه</th>
+                                <th data-sort-key="monthly_volume">حجم ماهانه</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="6" class="empty-row">در انتظار بارگذاری داده‌ها...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <section class="bottom-bar">
+        <div class="section-header">
+            <h2>نمودار ۱۰ نماد حجمی بزرگ‌تر</h2>
+            <p id="topVolumeDate">—</p>
+        </div>
+        <div class="bottom-chart">
+            <canvas id="topVolumeChart"></canvas>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
